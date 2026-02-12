@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جهازك مقفل!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            color: #ff0000;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .lock-screen {
+            text-align: center;
+        }
+        img {
+            width: 300px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 10px;
+            font-size: 18px;
+            margin: 10px;
+            border: 2px solid #ff0000;
+            background: #000;
+            color: #fff;
+        }
+        button {
+            padding: 10px 20px;
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="lock-screen">
+        <img src="https://i.etsystatic.com/27360362/r/il/4e23a1/6054703368/il_fullxfull.6054703368_nzje.jpg" alt="قرد يقول fuck you">
+        <h1>🚫 جهازك مقفل! 🚫</h1>
+        <p>أخوك سرق الجهاز! ادخل كلمة السر عشان تفتح.</p>
+        <input type="password" id="password" placeholder="كلمة السر هنا...">
+        <br>
+        <button onclick="checkPassword()">فتح الجهاز</button>
+        <p id="error" style="color: yellow; display: none;">كلمة السر غلط! جرب تاني 😈</p>
+    </div>
+
+    <script>
+        // جعل الصفحة fullscreen تلقائيًا
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            } else if (document.documentElement.mozRequestFullScreen) {
+                document.documentElement.mozRequestFullScreen();
+            } else if (document.documentElement.webkitRequestFullscreen) {
+                document.documentElement.webkitRequestFullscreen();
+            } else if (document.documentElement.msRequestFullscreen) {
+                document.documentElement.msRequestFullscreen();
+            }
+            
+            // منع الخروج السهل (بس مش 100%، Esc هيشتغل)
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    alert('مش هتقدر تخرج كده! ادخل كلمة السر أولًا.');
+                }
+            });
+        });
+
+        function checkPassword() {
+            const pass = document.getElementById('password').value;
+            const correctPass = 'secret123'; // غيرها لكلمة السر اللي عايزها (مثل اسمك أو أي حاجة)
+            
+            if (pass === correctPass) {
+                // إغلاق fullscreen وإعادة تحميل الصفحة (أو أي صفحة تانية)
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.mozCancelFullScreen) {
+                    document.mozCancelFullScreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+                window.location.href = 'https://www.google.com'; // هيفتح جوجل أو أي رابط عايزه
+            } else {
+                document.getElementById('error').style.display = 'block';
+                document.getElementById('password').value = ''; // مسح الكلمة
+            }
+        }
+    </script>
+</body>
+</html>
